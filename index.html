@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طباعة ملصق صيدلية 5×3 سم</title>
+    
+    <style>
+        :root {
+            --font-size-title: 11px;
+            --font-size-phone: 9px;
+            --font-size-instructions: 10px;
+            --border-color: #2d9c4f;
+            --border-width: 1px;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .editor-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .editor-container h2 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .print-button {
+            width: 100%;
+            padding: 12px;
+            background: #2d9c4f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .print-button:hover {
+            background: #258a44;
+        }
+        
+        .preview-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .preview-label {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #666;
+            font-weight: bold;
+        }
+        
+        /* الملصق الفعلي - عرض على الشاشة */
+        .label-sticker {
+            width: 189px; /* 5 سم × 37.8 DPI */
+            height: 113px; /* 3 سم × 37.8 DPI */
+            border: var(--border-width) solid var(--border-color);
+            padding: 4px;
+            background: white;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .label-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+        
+        .logo-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: white;
+        }
+        
+        .logo-circle svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .pharmacy-name {
+            font-size: var(--font-size-title);
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            line-height: 1.1;
+        }
+        
+        .instructions-area {
+            flex: 1;
+            background: white;
+            margin: 2px 0;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px;
+            font-size: var(--font-size-instructions);
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow: hidden;
+        }
+        
+        .label-footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 1px;
+        }
+        
+        .phone-number {
+            font-size: var(--font-size-phone);
+            font-weight: bold;
+            color: #333;
+            direction: ltr;
+        }
+        
+        /* قواعد الطباعة - حجم 5×3 سم */
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            
+            html, body {
+                width: 50mm;
+                height: 30mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden;
+                background: white;
+            }
+            
+            body * {
+                visibility: hidden;
+            }
+            
+            .label-sticker,
+            .label-sticker * {
+                visibility: visible;
+            }
+            
+            .label-sticker {
+                position: absolute;
+                left: 0;
+                top: 0;
+                margin: 0;
+                padding: 2mm;
+                width: 50mm !important;
+                height: 30mm !important;
+                border: 0.5mm solid var(--border-color) !important;
+                background: white !important;
+                display: flex;
+                flex-direction: column;
+                page-break-after: avoid;
+                box-sizing: border-box;
+            }
+            
+            .label-header {
+                gap: 1.5mm;
+                margin-bottom: 1mm;
+            }
+            
+            .logo-circle {
+                width: 7mm;
+                height: 7mm;
+                border: 0.5mm solid var(--border-color) !important;
+                background: white !important;
+            }
+            
+            .logo-circle svg {
+                width: 5mm;
+                height: 5mm;
+            }
+            
+            .pharmacy-name {
+                font-size: 3.5mm;
+                line-height: 1.1;
+            }
+            
+            .instructions-area {
+                flex: 1;
+                background: white !important;
+                margin: 1mm 0;
+                padding: 1.5mm;
+                font-size: 3mm;
+                font-weight: 800;
+                line-height: 1.3;
+                overflow: hidden;
+            }
+            
+            .label-footer {
+                padding-top: 0.5mm;
+            }
+            
+            .phone-number {
+                font-size: 2.8mm;
+            }
+            
+            @page {
+                size: 50mm 30mm;
+                margin: 0;
+            }
+        }
+        
+        .note {
+            background: #fffbea;
+            border: 1px solid #f0e5a8;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .print-instructions {
+            background: #e8f5e9;
+            border: 1px solid #2d9c4f;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #1b5e20;
+        }
+        
+        .print-instructions strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d9c4f;
+        }
+        
+        .print-instructions ul {
+            margin: 5px 0;
+            padding-right: 20px;
+        }
+        
+        .print-instructions li {
+            margin: 3px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- واجهة التحرير -->
+    <div class="editor-container">
+        <h2>⚙️ إعدادات الملصق</h2>
+        
+        <div class="form-group">
+            <label>اسم الصيدلية:</label>
+            <input type="text" id="pharmacyName" value="صيدلية الدواء المثالية" placeholder="أدخل اسم الصيدلية">
+        </div>
+        
+        <div class="form-group">
+            <label>رقم الجوال:</label>
+            <input type="text" id="phoneNumber" value="0501234567" placeholder="05xxxxxxxx">
+        </div>
+        
+        <div class="form-group">
+            <label>تعليمات الاستخدام:</label>
+            <textarea id="instructions" placeholder="أدخل تعليمات الاستخدام هنا...&#10;مثال: قرص واحد مرتين يومياً بعد الأكل"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>شعار الصيدلية (صورة اختيارية):</label>
+            <input type="file" id="logoUpload" accept="image/*">
+            <div class="note">
+                💡 اختر صورة للشعار أو اترك الحقل فارغاً لاستخدام الأيقونة الافتراضية
+            </div>
+        </div>
+        
+        <button class="print-button" onclick="printLabel()">🖨️ طباعة الملصق</button>
+        
+        <div class="print-instructions">
+            <strong>📋 إرشادات الطباعة المهمة:</strong>
+            <ul>
+                <li><strong>الحجم:</strong> 50 × 30 مم (5 × 3 سم)</li>
+                <li><strong>الهوامش:</strong> صفر (None/Minimum)</li>
+                <li><strong>التحجيم:</strong> 100% (بدون تصغير أو تكبير)</li>
+                <li><strong>الاتجاه:</strong> أفقي (Landscape)</li>
+                <li>فعّل "طباعة رسومات الخلفية" (Print Background Graphics)</li>
+                <li>استخدم طابعة ملصقات للحصول على أفضل نتيجة</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- معاينة الملصق -->
+    <div class="preview-container">
+        <div class="preview-label">معاينة الملصق (5×3 سم = 50×30 مم)</div>
+        
+        <!-- الملصق الفعلي الذي سيُطبع -->
+        <div class="label-sticker" id="labelSticker">
+            <!-- الرأس: الشعار + اسم الصيدلية -->
+            <div class="label-header">
+                <div class="logo-circle" id="logoCircle">
+                    <!-- أيقونة SVG افتراضية (صيدلية) -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#2d9c4f" stroke-width="2.5">
+                        <path d="M9 2v6H4v4h5v10h6V12h5V8h-5V2H9z"/>
+                    </svg>
+                </div>
+                <div class="pharmacy-name" id="displayPharmacyName">صيدلية الدواء المثالية</div>
+            </div>
+            
+            <!-- مساحة التعليمات -->
+            <div class="instructions-area" id="displayInstructions">
+                تعليمات الاستخدام ستظهر هنا
+            </div>
+            
+            <!-- التذييل: رقم الجوال -->
+            <div class="label-footer">
+                <div class="phone-number" id="displayPhoneNumber">0501234567</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // تحديث الملصق عند تغيير البيانات
+        function updateLabel() {
+            const pharmacyName = document.getElementById('pharmacyName').value;
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const instructions = document.getElementById('instructions').value;
+            
+            // تحديث النصوص
+            document.getElementById('displayPharmacyName').textContent = pharmacyName;
+            document.getElementById('displayPhoneNumber').textContent = phoneNumber;
+            document.getElementById('displayInstructions').textContent = instructions || 'تعليمات الاستخدام ستظهر هنا';
+        }
+        
+        // رفع صورة الشعار
+        document.getElementById('logoUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const logoCircle = document.getElementById('logoCircle');
+                    logoCircle.innerHTML = `<img src="${event.target.result}" alt="Logo">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // استماع للتغييرات
+        document.getElementById('pharmacyName').addEventListener('input', updateLabel);
+        document.getElementById('phoneNumber').addEventListener('input', updateLabel);
+        document.getElementById('instructions').addEventListener('input', updateLabel);
+        
+        // دالة الطباعة
+        function printLabel() {
+            // التأكد من تحديث المحتوى قبل الطباعة
+            updateLabel();
+            
+            // فتح نافذة الطباعة
+            window.print();
+        }
+        
+        // تهيئة أولية
+        updateLabel();
+    </script>
+</body>
+</html>
